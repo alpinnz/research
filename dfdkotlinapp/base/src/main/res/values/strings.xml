@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">DFDKotlinApp</string>
+    <string name="title_feature_workout">Feature Workout</string>
 </resources>

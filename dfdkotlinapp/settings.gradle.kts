@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "DFDKotlinApp"
 include(":base")
+include(":feature_workout")
