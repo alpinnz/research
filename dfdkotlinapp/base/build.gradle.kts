@@ -55,8 +55,11 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
 
-    // Dynamic Feature Delivery (Play Core Library)
+    // Play Feature Delivery Library
     implementation(libs.feature.delivery)
+
+    // Kotlin extensions for Play Feature Delivery
+    implementation(libs.feature.delivery.ktx)
 
     // Unit & UI Testing
     testImplementation(libs.junit)

@@ -1,4 +1,4 @@
-package com.alpinnz.feature_workout
+package com.alpinnz.dfdkotlinapp.feature_workout
 
 import org.junit.Test
 

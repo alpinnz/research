@@ -1,9 +1,10 @@
 plugins {
     alias(libs.plugins.android.dynamic.feature)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 android {
-    namespace = "com.alpinnz.feature_workout"
+    namespace = "com.alpinnz.dfdkotlinapp.feature_workout"
     compileSdk {
         version = release(36)
     }
@@ -35,6 +36,7 @@ android {
 }
 
 dependencies {
+    // Modules
     implementation(project(":base"))
     // ⚙AndroidX Core
     implementation(libs.androidx.core.ktx)
@@ -47,8 +49,19 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+
+    // Play Feature Delivery Library
+    implementation(libs.feature.delivery)
+
+    // Kotlin extensions for Play Feature Delivery
+    implementation(libs.feature.delivery.ktx)
+
     // Unit & UI Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
