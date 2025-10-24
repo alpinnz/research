@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "DFDKotlinApp"
-include(":app")
+include(":base")
