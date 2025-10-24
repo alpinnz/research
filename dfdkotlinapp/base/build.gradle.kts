@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
-
 android {
     namespace = "com.alpinnz.dfdkotlinapp"
     compileSdk {
@@ -39,7 +38,12 @@ android {
     buildFeatures {
         compose = true
     }
-    dynamicFeatures += setOf(":feature_workout")
+    dynamicFeatures += setOf(
+        ":feature_workout",
+        ":feature_nutrition",
+        ":feature_premium",
+        ":feature_tips"
+    )
 }
 
 dependencies {
