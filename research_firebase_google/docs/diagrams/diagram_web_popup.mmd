@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant W as Web App<br/>(Flutter)
+    participant FA as Firebase Auth<br/>Web SDK
+    participant PW as Popup Window<br/>Google OAuth
+    participant AL as App Layer
+
+    U->>W: Click "Sign in with Google" button
+    W->>FA: signInWithPopup()<br/>GoogleAuthProvider()
+    FA->>PW: window.open()<br/>OAuth popup
+    PW-->>U: Popup window muncul<br/>dengan Google OAuth consent screen
+    U->>PW: User login di popup<br/>& approve permissions
+    PW-->>FA: Popup menutup &<br/>return credential ke parent window
+
+    Note over FA: Firebase processes<br/>OAuth credential
+
+    FA-->>W: Return UserCredential<br/>+ Firebase ID Token<br/>+ User Info
+
+    Note over W: App Layer Processes<br/>User Data
+
+    W-->>U: User logged in<br/>(NO PAGE RELOAD!)
+

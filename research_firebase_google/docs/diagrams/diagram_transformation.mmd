@@ -1,0 +1,44 @@
+flowchart TD
+    Title["OAUTH CREDENTIAL TRANSFORMATION PATTERN<br/>(Android Native → Firebase)"]
+
+    Step1["Step 1: Google Sign-In<br/>GoogleSignIn().signIn()"]
+    Step1Result["Returns: GoogleSignInAccount<br/>• email<br/>• displayName<br/>• photoUrl<br/>• id"]
+
+    Step2["Step 2: Get Authentication Tokens<br/>googleUser.authentication"]
+    Step2Result["Returns: GoogleSignInAuthentication<br/>• accessToken (OAuth 2.0)<br/>• idToken (JWT)"]
+
+    Step3["Step 3: TRANSFORM to Firebase Credential<br/>GoogleAuthProvider.credential(<br/>  accessToken: googleAuth.accessToken,<br/>  idToken: googleAuth.idToken<br/>)"]
+    Step3Result["Returns: AuthCredential (Firebase)<br/>• provider: 'google.com'<br/>• signInMethod: 'google.com'"]
+
+    Step4["Step 4: Exchange to Firebase Session<br/>FirebaseAuth.instance<br/>.signInWithCredential(credential)"]
+    Step4Process["Firebase validates tokens with Google<br/>Creates user session"]
+    Step4Result["Returns: UserCredential<br/>• user: User (Firebase)<br/>• credential: AuthCredential<br/>• additionalUserInfo"]
+
+    Step5["Step 5: Firebase User Session<br/>UserCredential.user"]
+    Step5Result["Firebase User Object:<br/>• uid (Firebase UID)<br/>• email<br/>• displayName<br/>• photoURL<br/>• emailVerified<br/>• metadata<br/><br/>Methods:<br/>• getIdToken() → Firebase ID Token<br/>• reload()<br/>• delete()"]
+
+    Title --> Step1
+    Step1 --> Step1Result
+    Step1Result --> Step2
+    Step2 --> Step2Result
+    Step2Result --> Step3
+    Step3 --> Step3Result
+    Step3Result --> Step4
+    Step4 --> Step4Process
+    Step4Process --> Step4Result
+    Step4Result --> Step5
+    Step5 --> Step5Result
+
+    style Title fill:#e1f5ff,stroke:#0277bd,stroke-width:3px
+    style Step1 fill:#fff3e0,stroke:#f57c00
+    style Step2 fill:#fff3e0,stroke:#f57c00
+    style Step3 fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style Step4 fill:#e8f5e9,stroke:#388e3c
+    style Step5 fill:#f3e5f5,stroke:#7b1fa2
+    style Step1Result fill:#fffde7
+    style Step2Result fill:#fffde7
+    style Step3Result fill:#fce4ec
+    style Step4Process fill:#e0f2f1
+    style Step4Result fill:#e8eaf6
+    style Step5Result fill:#f1f8e9
+

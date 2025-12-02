@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant Client as Client Side<br/>(Flutter App)
+    participant Backend as Backend API
+    participant Admin as Firebase Admin SDK
+
+    Note over Client: User authenticated via Firebase<br/>Get Firebase ID Token:<br/>String? token = await user?.getIdToken()
+
+    Client->>Backend: HTTP Request<br/>Authorization: Bearer <ID_TOKEN>
+
+    Note over Backend: Receive request with ID Token<br/>Extract token from header:<br/>const token = req.headers.authorization?.split(' ')[1]
+
+    Backend->>Admin: admin.auth().verifyIdToken(token)
+
+    Note over Admin: Checks:<br/>• Token signature valid<br/>• Not expired<br/>• Issued by Firebase<br/>• Audience matches project
+
+    alt Token Valid
+        Admin-->>Backend: Decoded Token<br/>(uid, email, custom claims)
+        Note over Backend: Token Valid<br/>Extract user info:<br/>• uid<br/>• email<br/>• custom claims
+        Backend-->>Client: Proceed with request<br/>200 OK + Data
+    else Token Invalid
+        Admin-->>Backend: Verification Failed
+        Note over Backend: Token Invalid
+        Backend-->>Client: Return 401 Unauthorized
+    end
+

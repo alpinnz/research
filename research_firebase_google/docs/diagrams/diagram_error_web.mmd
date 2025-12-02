@@ -1,0 +1,26 @@
+flowchart TD
+    Start([User Click 'Sign in'])
+    TryPopup[Try signInWithPopup]
+    Success1[User Authenticated]
+    Error[Error: popup-blocked]
+    Detect[Detect popup blocked error]
+    Fallback[Automatic fallback to redirect]
+    Redirect[signInWithRedirect]
+    RedirectFlow[Follow Redirect Flow]
+    Success2[User Authenticated]
+
+    Start --> TryPopup
+    TryPopup -->|Success| Success1
+    TryPopup -->|Error| Error
+    Error --> Detect
+    Detect --> Fallback
+    Fallback --> Redirect
+    Redirect --> RedirectFlow
+    RedirectFlow --> Success2
+
+    style Start fill:#e1f5ff
+    style Error fill:#ffebee
+    style Fallback fill:#fff3e0
+    style Success1 fill:#e8f5e9
+    style Success2 fill:#e8f5e9
+

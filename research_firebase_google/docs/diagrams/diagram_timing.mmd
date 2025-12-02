@@ -1,0 +1,27 @@
+gantt
+    title Authentication Timing Comparison
+    dateFormat s
+    axisFormat %Ss
+
+    section Web Popup
+    User Click          :0, 0s
+    Popup Open          :0.5s
+    User Login          :1.5s
+    Credential Return   :2s
+    Authenticated       :milestone, 2.5s, 0s
+
+    section Web Redirect
+    User Click          :0, 0s
+    Redirect to Google  :1s
+    User Login          :3s
+    Redirect Back       :4s
+    Page Reload         :5s
+    Authenticated       :milestone, 5s, 0s
+
+    section Android Native
+    User Tap            :0, 0s
+    Account Picker      :0.2s
+    User Select         :1s
+    Token Exchange      :1.5s
+    Authenticated       :milestone, 1.5s, 0s
+

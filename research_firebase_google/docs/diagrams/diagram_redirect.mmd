@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant W as Web App<br/>(Flutter)
+    participant FA as Firebase Auth<br/>Web SDK
+    participant GO as Google OAuth<br/>Endpoint
+
+    U->>W: Click "Sign in with Google"
+    W->>FA: signInWithRedirect()<br/>GoogleAuthProvider()
+    FA->>W: Browser redirect<br/>window.location = Google OAuth URL
+
+    rect rgb(255, 230, 230)
+    Note over U,GO: PAGE UNLOAD - STATE LOST
+    end
+
+    W->>GO: Full page redirect ke Google OAuth
+    GO-->>U: User di halaman Google OAuth<br/>consent screen
+    U->>GO: User login & approve permissions
+    GO->>W: Google redirect kembali ke app<br/>dengan auth code
+
+    rect rgb(230, 255, 230)
+    Note over U,GO: PAGE RELOAD - NEW PAGE LOAD
+    end
+
+    Note over W: initState() called
+
+    W->>FA: getRedirectResult()
+
+    Note over FA: Firebase processes auth code<br/>& exchanges for tokens
+
+    FA-->>W: Return UserCredential<br/>+ Firebase ID Token<br/>+ User Info
+
+    Note over W: App Layer Restores State
+
+    W-->>U: User logged in<br/>(After page reload)
+

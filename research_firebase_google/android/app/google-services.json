@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "294779236138",
+    "project_id": "alpinnz-research",
+    "storage_bucket": "alpinnz-research.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:294779236138:android:c82e01ad8d90688f36b853",
+        "android_client_info": {
+          "package_name": "com.alpinnz.research_firebase_google"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "294779236138-e3j8cl7jtp0g9rphom15ihcvr764tnb0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRQGifBAmPBPl2B37Bxw0jO75PERfXeuo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "294779236138-e3j8cl7jtp0g9rphom15ihcvr764tnb0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "294779236138-c95uofm1n7p3jqftchf62aetesvl8ut9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.alpinnz.researchFirebaseGoogle"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

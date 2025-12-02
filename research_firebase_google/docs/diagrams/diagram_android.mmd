@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant A as Android App<br/>(Flutter)
+    participant GPS as Google Play Services<br/>(GoogleSignIn)
+    participant FA as Firebase Auth<br/>(Android)
+    participant AL as App Layer
+    participant BE as Backend API<br/>(Optional)
+
+    U->>A: Tap "Sign in with Google" button
+    A->>GPS: GoogleSignIn().signIn()
+    Note over GPS: Native Account<br/>Picker Dialog
+    GPS-->>U: Show native Google account picker
+    U->>GPS: User pilih akun Google dan approve
+    GPS-->>A: Return GoogleSignInAccount<br/>+ Access Token + ID Token
+
+    Note over A: Transform OAuth Tokens<br/>to Firebase Credential
+
+    A->>FA: signInWithCredential()<br/>GoogleAuthProvider.credential(<br/>accessToken, idToken)
+    Note over FA: Firebase processes credential<br/>& creates user session
+    FA-->>A: Return UserCredential<br/>+ Firebase ID Token<br/>+ User Info
+
+    Note over A: App Layer Processes<br/>User Data
+
+    A-->>U: User logged in<br/>(Navigate to home)
+
+    opt Optional Backend Verification
+        A->>BE: Send Firebase ID Token
+        Note over BE: Verify via Firebase Admin SDK<br/>admin.auth().verifyIdToken()
+        BE-->>A: Return validated user session<br/>/ custom data
+    end
+

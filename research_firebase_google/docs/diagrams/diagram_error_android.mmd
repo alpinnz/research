@@ -1,0 +1,22 @@
+flowchart TD
+    Start([User Tap 'Sign in'])
+    SignIn[GoogleSignIn.signIn]
+    Success[Continue with tokens]
+    Error[Error: ApiException 12500]
+    Dialog[Show error dialog:<br/>'Configuration Error<br/>Please contact support']
+    Log[Log error details]
+    Action[Developer Action Required:<br/>1. Generate SHA fingerprint<br/>2. Add to Firebase Console<br/>3. Download new google-services.json<br/>4. Rebuild app]
+
+    Start --> SignIn
+    SignIn -->|Success| Success
+    SignIn -->|Error| Error
+    Error --> Dialog
+    Dialog --> Log
+    Log --> Action
+
+    style Start fill:#e1f5ff
+    style Error fill:#ffebee
+    style Dialog fill:#fff3e0
+    style Action fill:#e0f2f1
+    style Success fill:#e8f5e9
+

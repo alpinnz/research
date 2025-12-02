@@ -1,0 +1,41 @@
+flowchart TD
+    Start[AUTENTIKASI GOOGLE SIGN-IN<br/>MULTI-PLATFORM]
+
+    Start --> Platform{Platform?}
+
+    Platform -->|Web| WebPlatform[WEB Platform]
+    Platform -->|Android| AndroidPlatform[ANDROID Platform]
+
+    WebPlatform --> WebMode{Mode?}
+    WebMode -->|Popup| PopupMode[POPUP MODE]
+    WebMode -->|Redirect| RedirectMode[REDIRECT MODE]
+
+    AndroidPlatform --> NativeMode[NATIVE<br/>PLAY SERVICES]
+
+    PopupMode --> PopupImpl[window.open<br/>OAuth popup]
+    RedirectMode --> RedirectImpl[window.location<br/>Full redirect]
+    NativeMode --> NativeImpl[GoogleSignIn<br/>.signIn]
+
+    PopupImpl --> PopupResult[Popup return<br/>credential]
+    RedirectImpl --> RedirectResult[Page reload<br/>getRedirectResult]
+    NativeImpl --> NativeResult[Return OAuth<br/>tokens]
+
+    PopupResult --> WebAuth[Firebase Auth<br/>Web SDK]
+    RedirectResult --> WebAuth
+    NativeResult --> Transform[GoogleAuthProvider<br/>.credential<br/>TRANSFORM]
+
+    Transform --> Credential[signInWith<br/>Credential]
+
+    WebAuth --> FirebaseUser[Firebase User<br/>Session Created]
+    Credential --> FirebaseUser
+
+    FirebaseUser --> AppLayer[App Layer<br/>User Logged In]
+
+    style Start fill:#e1f5ff
+    style PopupMode fill:#fff3e0
+    style RedirectMode fill:#fff3e0
+    style NativeMode fill:#e8f5e9
+    style Transform fill:#ffebee
+    style FirebaseUser fill:#f3e5f5
+    style AppLayer fill:#e0f2f1
+
